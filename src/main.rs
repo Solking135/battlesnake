@@ -6,7 +6,6 @@ use rocket::fairing::AdHoc;
 use rocket::http::Status;
 use rocket::serde::{json::Json, Deserialize};
 use serde_json::Value;
-use std::collections::HashMap;
 use std::env;
 
 mod logic;
@@ -33,16 +32,11 @@ pub struct Board {
 
 #[derive(Deserialize)]
 pub struct Battlesnake {
+    id: String,
     length: i32,
     health: i32,
-    head: Coord,
     body: Vec<Coord>,
-    id: String,
-    name: String,
-    latency: String,
 }
-
-
 
 #[derive(Deserialize)]
 pub struct GameState {
@@ -59,30 +53,18 @@ fn handle_index() -> Json<Value> {
 
 #[post("/start", format = "json", data = "<start_req>")]
 fn handle_start(start_req: Json<GameState>) -> Status {
-    logic::start(
-        &start_req.game,
-        &start_req.turn,
-        &start_req.board,
-        &start_req.you,
-    );
-
+    logic::start();
     Status::Ok
 }
 
 #[post("/move", format = "json", data = "<move_req>")]
 fn handle_move(move_req: Json<GameState>) -> Json<Value> {
-    Json(logic::get_move(
-        &move_req.game,
-        &move_req.turn,
-        &move_req.board,
-        &move_req.you,
-    ))
+    Json(logic::get_move(&move_req.turn, &move_req.game, &move_req.board, &move_req.you))
 }
 
 #[post("/end", format = "json", data = "<end_req>")]
 fn handle_end(end_req: Json<GameState>) -> Status {
-    logic::end(&end_req.game, &end_req.turn, &end_req.board, &end_req.you);
-
+    logic::end();
     Status::Ok
 }
 
