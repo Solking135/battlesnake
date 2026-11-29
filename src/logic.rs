@@ -36,8 +36,9 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
     let snakes: &Vec<Battlesnake> = &board.snakes;
     let snake_count: usize = snakes.len();
     for i in 0..snake_count {
+        let length = &snakes[i].length;
         let body = &snakes[i].body;
-        for j in 0..body.length {
+        for j in 0..length {
             hazards[(body[j].x as usize + 1) + (body[j].y as usize + 1) * Y_OFFSET] = 1;
         }
     }
