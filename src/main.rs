@@ -35,6 +35,7 @@ pub struct Board {
 pub struct Battlesnake {
     length: i32,
     health: i32,
+    head: Coord,
     body: Vec<Coord>,
     id: String,
     name: String,
