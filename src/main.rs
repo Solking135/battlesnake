@@ -33,7 +33,7 @@ pub struct Board {
 #[derive(Deserialize)]
 pub struct Battlesnake {
     id: String,
-    length: i32,
+    length: usize,
     health: i32,
     body: Vec<Coord>,
 }
@@ -73,15 +73,11 @@ fn rocket() -> _ {
     if let Ok(port) = env::var("PORT") {
         env::set_var("ROCKET_PORT", &port);
     }
-
     if env::var("RUST_LOG").is_err() {
         env::set_var("RUST_LOG", "info");
     }
-
     env_logger::init();
-
     info!("Starting Battlesnake Server...");
-
     rocket::build()
         .attach(AdHoc::on_response("Server ID Middleware", |_, res| {
             Box::pin(async move {
