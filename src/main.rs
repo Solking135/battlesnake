@@ -11,44 +11,42 @@ use std::env;
 
 mod logic;
 
-#[derive(Deserialize, Debug)]
-pub struct Game {
-    id: String,
-    ruleset: HashMap<String, Value>,
-    timeout: u32,
-}
-
-#[derive(Deserialize, Debug)]
-pub struct Board {
-    height: i32,
-    width: i32,
-    food: Vec<Coord>,
-    snakes: Vec<Battlesnake>,
-    hazards: Vec<Coord>,
-}
-
-#[derive(Deserialize, Debug)]
-pub struct Battlesnake {
-    id: String,
-    name: String,
-    health: i32,
-    body: Vec<Coord>,
-    head: Coord,
-    length: i32,
-    latency: String,
-    shout: Option<String>,
-}
-
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize)]
 pub struct Coord {
     x: i32,
     y: i32,
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize)]
+pub struct Game {
+    id: String,
+}
+
+#[derive(Deserialize)]
+pub struct Board {
+    width: i32,
+    height: i32,
+    food: Vec<Coord>,
+    hazards: Vec<Coord>,
+    snakes: Vec<Battlesnake>,
+}
+
+#[derive(Deserialize)]
+pub struct Battlesnake {
+    length: i32,
+    health: i32,
+    body: Vec<Coord>,
+    id: String,
+    name: String,
+    latency: String,
+}
+
+
+
+#[derive(Deserialize)]
 pub struct GameState {
-    game: Game,
     turn: u32,
+    game: Game,
     board: Board,
     you: Battlesnake,
 }
