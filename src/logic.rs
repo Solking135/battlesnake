@@ -1,7 +1,7 @@
 use log::info;
 use serde_json::{json, Value};
 
-use crate::{Battlesnake, Board, Game};
+use crate::{Coord, Game, Board, Battlesnake};
 
 pub fn info() -> Value {
     info!("INFO");
@@ -33,11 +33,11 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
             hazards[x + y * Y_OFFSET] = 0;
         }
     }
-    let snakes: &Vec<Battlesnake> = &board.snakes;
+    let snakes: &[Battlesnake] = &board.snakes;
     let snake_count: usize = snakes.len();
     for i in 0..snake_count {
         let length: usize = snakes[i].length;
-        let body = &snakes[i].body;
+        let body: &[Coord] = &snakes[i].body;
         for j in 0..length {
             hazards[(body[j].x as usize + 1) + (body[j].y as usize + 1) * Y_OFFSET] = 1;
         }
@@ -45,7 +45,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
     let pos: usize = (you.body[0].x + 1 + (you.body[0].y + 1) * Y_OFFSET as i32) as usize;
     let mut score_best: i32 = i32::MIN;
     let mut direction_best: usize = 0;
-    let food = &board.food;
+    let food: &[Coord] = &board.food;
     for i in 0..4 {
         let next: usize = (pos as isize + MOVES[i]) as usize;
         if hazards[next] == 0 {
