@@ -54,7 +54,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
                 food_dist = food_dist.min(dist);
             }
             food_dist *= (food_dist != i32::MAX) as i32;
-            let score: i32 = (mobility << 1) - (food_dist * 3);
+            let score: i32 = mobility * 3 - (food_dist << 1);
             let mask: usize = 0usize.wrapping_sub((score > score_best) as usize);
             score_best = (score & mask as i32) | (score_best & !mask as i32);
             direction_best = (i & mask) | (direction_best & !mask);
