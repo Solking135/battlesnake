@@ -58,7 +58,7 @@ fn handle_start(start_req: Json<GameState>) -> Status {
 
 #[post("/move", format = "json", data = "<move_req>")]
 fn handle_move(move_req: Json<GameState>) -> Json<Value> {
-    Json(logic::get_move(move_req.turn, move_req.game, move_req.board, move_req.you))
+    Json(logic::get_move(&move_req.turn, &move_req.game, &move_req.board, &move_req.you))
 }
 
 #[post("/end", format = "json", data = "<end_req>")]
