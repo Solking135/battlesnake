@@ -20,7 +20,7 @@ const DIRECTIONS: [&str; 4] = ["left", "right", "down", "up"];
 // value_old = 0; // value_new = 255;
 /* fn fill(bitboard: mut &[u8], seed: &Coord) {
 //    
-*/}
+}*/
 
 pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Value {
     let mut hazards = [1u8; BOARD_SIZE];
