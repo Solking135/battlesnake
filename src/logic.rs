@@ -25,15 +25,16 @@ const DIRECTIONS: [&str; 4] = ["left", "right", "down", "up"];
 pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Value {
     let mut hazards = [1u8; BOARD_SIZE];
     for y in 1..=(board.height) as usize {
+        let i: usize = y * Y_OFFSET;
         for x in 1..=(board.width) as usize {
-            hazards[x + y * Y_OFFSET] = 0;
+            hazards[i + x] = 0;
         }
     }
-    let snakes: &[Battlesnake] = &board.snakes;
+    let snakes: &Vec<Battlesnake> = &board.snakes;
     let snake_count: usize = snakes.len();
     for i in 0..snake_count {
         let length: usize = snakes[i].length;
-        let body: &[Coord] = &snakes[i].body;
+        let body: &Vec<Coord> = &snakes[i].body;
         for j in 0..length {
             hazards[(body[j].x as usize + 1) + (body[j].y as usize + 1) * Y_OFFSET] = 1;
         }
@@ -47,7 +48,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
     let pos: usize = (you.body[0].x + 1 + (you.body[0].y + 1) * Y_OFFSET as i32) as usize;
     let mut score_best: i32 = i32::MIN;
     let mut direction_best: usize = 0;
-    let food: &[Coord] = &board.food;
+    let food: &Vec<Coord> = &board.food;
     for i in 0..4 {
         let next: usize = (pos as isize + MOVES[i]) as usize;
         if hazards[next] == 0 {
@@ -67,6 +68,5 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
             direction_best = (i & mask) | (direction_best & !mask);
         }
     }
-    let chosen: &str = DIRECTIONS[direction_best];
-    json!({ "move": chosen })
+    json!({ "move": DIRECTIONS[direction_best] })
 }
