@@ -73,5 +73,5 @@ pub fn get_move(turn: u32, game: Game, board: Board, you: Battlesnake) -> Value 
             direction_best = (i & mask) | (direction_best & !mask);
         }
     }
-    json!({ "move": DIRECTIONS[direction_best] })
+    json!({ "move": CHOICES[direction_best] })
 }
