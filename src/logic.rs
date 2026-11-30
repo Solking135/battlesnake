@@ -18,9 +18,9 @@ const BOARD_SIZE: usize = Y_OFFSET * Y_OFFSET;
 const MOVES: [isize; 4] = [-(X_OFFSET as isize), (X_OFFSET as isize), -(Y_OFFSET as isize), (Y_OFFSET as isize)];
 const DIRECTIONS: [&str; 4] = ["left", "right", "down", "up"];
 // value_old = 0; // value_new = 255;
-fn fill(bitboard: mut &[u8], seed: &Coord) {
-    
-}
+/* fn fill(bitboard: mut &[u8], seed: &Coord) {
+//    
+*/}
 
 pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Value {
     let mut hazards = [1u8; BOARD_SIZE];
@@ -29,14 +29,20 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
             hazards[x + y * Y_OFFSET] = 0;
         }
     }
-    let snakes: &Vec<Battlesnake> = &board.snakes;
+    let snakes: &[Battlesnake] = &board.snakes;
     let snake_count: usize = snakes.len();
     for i in 0..snake_count {
         let length: usize = snakes[i].length;
-        let body: &Vec<Coord> = &snakes[i].body;
+        let body: &[Coord] = &snakes[i].body;
         for j in 0..length {
             hazards[(body[j].x as usize + 1) + (body[j].y as usize + 1) * Y_OFFSET] = 1;
         }
+        let pos: usize = (body[0].x + 1 + (body[0].y + 1) * Y_OFFSET as i32) as usize;
+        let head_to_head: u8 = ((snakes[i].id != you.id) && (length >= you.length)) as u8;
+        hazards[pos - 1] |= head_to_head;
+        hazards[pos + 1] |= head_to_head;
+        hazards[pos - Y_OFFSET] |= head_to_head;
+        hazards[pos + Y_OFFSET] |= head_to_head;
     }
     let pos: usize = (you.body[0].x + 1 + (you.body[0].y + 1) * Y_OFFSET as i32) as usize;
     let mut score_best: i32 = i32::MIN;
@@ -46,16 +52,16 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
         let next: usize = (pos as isize + MOVES[i]) as usize;
         if hazards[next] == 0 {
             let mobility_imm: i32 = (hazards[next - 1] == 0) as i32 + (hazards[next + 1] == 0) as i32 + (hazards[next - Y_OFFSET] == 0) as i32 + (hazards[next + Y_OFFSET] == 0) as i32;
-            let mut food_dist: i32 = i32::MAX;
+            let mut dist_food: i32 = i32::MAX;
             let x: i32 = (next % Y_OFFSET) as i32 - 1;
             let y: i32 = (next / Y_OFFSET) as i32 - 1;
             for f in food {
                 let dist = (x - f.x).abs() + (y - f.y).abs();
-                food_dist = food_dist.min(dist);
+                dist_food = dist_food.min(dist);
             }
-            food_dist *= (food_dist != i32::MAX) as i32;
+            dist_food *= (dist_food != i32::MAX) as i32;
             // mobility_imm * k + mobility * n - dist_food * m;
-            let score: i32 = mobility_imm * 3 - (food_dist << 1);
+            let score: i32 = mobility_imm * 3 - (dist_food << 1);
             let mask: usize = 0usize.wrapping_sub((score > score_best) as usize);
             score_best = (score & mask as i32) | (score_best & !mask as i32);
             direction_best = (i & mask) | (direction_best & !mask);
