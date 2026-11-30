@@ -1,10 +1,8 @@
-use log::info;
 use serde_json::{json, Value};
 
 use crate::{Coord, Game, Board, Battlesnake};
 
 pub fn info() -> Value {
-    info!("INFO");
     json!({
         "apiversion": "1",
         "author": "Solking135",
@@ -14,14 +12,16 @@ pub fn info() -> Value {
     })
 }
 
-pub fn start() {
-    info!("GAME START");
-}
-
+const X_OFFSET: usize = 1;
 const Y_OFFSET: usize = 21;
 const BOARD_SIZE: usize = Y_OFFSET * Y_OFFSET;
-const MOVES: [isize; 4] = [-1, 1, -21, 21];
+const MOVES: [isize; 4] = [-(X_OFFSET as isize), (X_OFFSET as isize), -(Y_OFFSET as isize), (Y_OFFSET as isize)];
 const DIRECTIONS: [&str; 4] = ["left", "right", "down", "up"];
+// value_old = 0; // value_new = 255;
+fn fill(bitboard: mut &[u8], seed: &Coord) {
+    
+}
+
 pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Value {
     let mut hazards = [1u8; BOARD_SIZE];
     for y in 1..=(board.height) as usize {
@@ -45,7 +45,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
     for i in 0..4 {
         let next: usize = (pos as isize + MOVES[i]) as usize;
         if hazards[next] == 0 {
-            let mobility: i32 = (hazards[next - 1] == 0) as i32 + (hazards[next + 1] == 0) as i32 + (hazards[next - Y_OFFSET] == 0) as i32 + (hazards[next + Y_OFFSET] == 0) as i32;
+            let mobility_imm: i32 = (hazards[next - 1] == 0) as i32 + (hazards[next + 1] == 0) as i32 + (hazards[next - Y_OFFSET] == 0) as i32 + (hazards[next + Y_OFFSET] == 0) as i32;
             let mut food_dist: i32 = i32::MAX;
             let x: i32 = (next % Y_OFFSET) as i32 - 1;
             let y: i32 = (next / Y_OFFSET) as i32 - 1;
@@ -54,7 +54,8 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
                 food_dist = food_dist.min(dist);
             }
             food_dist *= (food_dist != i32::MAX) as i32;
-            let score: i32 = mobility * 3 - (food_dist << 1);
+            // mobility_imm * k + mobility * n - dist_food * m;
+            let score: i32 = mobility_imm * 3 - (food_dist << 1);
             let mask: usize = 0usize.wrapping_sub((score > score_best) as usize);
             score_best = (score & mask as i32) | (score_best & !mask as i32);
             direction_best = (i & mask) | (direction_best & !mask);
@@ -62,8 +63,4 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
     }
     let chosen: &str = DIRECTIONS[direction_best];
     json!({ "move": chosen })
-}
-
-pub fn end() {
-    info!("GAME OVER");
 }

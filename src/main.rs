@@ -53,7 +53,6 @@ fn handle_index() -> Json<Value> {
 
 #[post("/start", format = "json", data = "<start_req>")]
 fn handle_start(start_req: Json<GameState>) -> Status {
-    logic::start();
     Status::Ok
 }
 
@@ -64,7 +63,6 @@ fn handle_move(move_req: Json<GameState>) -> Json<Value> {
 
 #[post("/end", format = "json", data = "<end_req>")]
 fn handle_end(end_req: Json<GameState>) -> Status {
-    logic::end();
     Status::Ok
 }
 
