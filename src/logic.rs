@@ -64,7 +64,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
         let y_next: usize = (y + DY[i]) as usize;
         if (reachable[y_next] >> x_next) & 1 != 0 {
             let mobility_imm: i32 = (((reachable[y_next] >> (x_next - 1)) & 1) + ((reachable[y_next] >> (x_next + 1)) & 1) + ((reachable[y_next - 1] >> x_next) & 1) + ((reachable[y_next + 1] >> x_next) & 1)) as i32;
-            let mobility: i32 = fill(&reachable, x_next, y_next, board.height) as i32;
+            let mobility: i32 = fill(&reachable, x_next, y_next, board.height as usize) as i32;
             let mut dist_food: i32 = i32::MAX;
             let x_next: i32 = x_next as i32 - 1;
             let y_next: i32 = y_next as i32 - 1;
