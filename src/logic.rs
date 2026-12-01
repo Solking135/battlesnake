@@ -7,7 +7,7 @@ pub fn info() -> Value {
         "apiversion": "1",
         "author": "Solking135",
         "color": "#7f00ff",
-        "head": "beluga",
+        "head": "evil",
         "tail": "bolt",
     })
 }
@@ -79,5 +79,5 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
             direction_best = (i & mask) | (direction_best & !mask);
         }
     }
-    json!({ "move": CHOICES[direction_best] })
+    json!({ "move": CHOICES[direction_best], "shout": "Yo, I am NOT to be reckoned with!!! :smiling_imp:" })
 }
