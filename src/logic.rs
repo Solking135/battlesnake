@@ -35,7 +35,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
         reachable[y + 1] &= !mask;
     }
     let x: i32 = you.body[0].x + 1;
-    let y: isize = you.body[0].y + 1;
+    let y: isize = you.body[0].y as isize + 1;
     let mut score_best: i32 = i32::MIN;
     let mut direction_best: usize = 0;
     let food: &Vec<Coord> = &board.food;
