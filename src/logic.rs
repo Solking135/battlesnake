@@ -12,6 +12,26 @@ pub fn info() -> Value {
     })
 }
 
+fn fill(reachable: &[u32; 21], x_seed: u32, y_seed: usize, height: usize) -> u32 {
+    let mut visited: [u32; 21] = [0u32; 21];
+    visited[y_seed] |= 1 << x_seed;
+    loop {
+        let mut additions: [u32; 21] = [0u32; 21];
+        let mut changes: bool = false;
+        for y in 1..=height {
+            additions[y] = (((visited[y] << 1) | (visited[y] >> 1)) | (visited[y - 1] | visited[y + 1])) & reachable[y] & !visited[y];
+            changes |= additions[y] != 0;
+        }
+        if !changes {
+            break;
+        }
+        for y in 1..=height {
+            visited[y] |= additions[y];
+        }
+    }
+    visited.iter().map(|row| row.count_ones()).sum()
+}
+
 const DX: [i32; 4] = [-1, 1, 0, 0];
 const DY: [isize; 4] = [0, 0, -1, 1];
 const CHOICES: [&str; 4] = ["left", "right", "down", "up"];
@@ -44,6 +64,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
         let y_next: usize = (y + DY[i]) as usize;
         if (reachable[y_next] >> x_next) & 1 != 0 {
             let mobility_imm: i32 = (((reachable[y_next] >> (x_next - 1)) & 1) + ((reachable[y_next] >> (x_next + 1)) & 1) + ((reachable[y_next - 1] >> x_next) & 1) + ((reachable[y_next + 1] >> x_next) & 1)) as i32;
+            let mobility: i32 = fill(&reachable, x_next, y_next, board.height) as i32;
             let mut dist_food: i32 = i32::MAX;
             let x_next: i32 = x_next as i32 - 1;
             let y_next: i32 = y_next as i32 - 1;
@@ -53,7 +74,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
             }
             dist_food *= (dist_food != i32::MAX) as i32;
             // mobility_imm * k + mobility * n - dist_food * m;
-            let score: i32 = mobility_imm * 3 - (dist_food << 2);
+            let score: i32 = mobility_imm * 3 + (mobility >> 1) - (dist_food << 2);
             let mask: usize = 0usize.wrapping_sub((score > score_best) as usize);
             score_best = (score & mask as i32) | (score_best & !mask as i32);
             direction_best = (i & mask) | (direction_best & !mask);
