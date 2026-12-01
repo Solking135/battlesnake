@@ -14,7 +14,7 @@ pub fn info() -> Value {
 
 const DX: [i32; 4] = [-1, 1, 0, 0];
 const DY: [isize; 4] = [0, 0, -1, 1];
-const CHOICES: [&str; 4] = ["left", "right", "up", "down"];
+const CHOICES: [&str; 4] = ["left", "right", "down", "up"];
 pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Value {
     let mut reachable: [u32; 21] = [0u32; 21];
     let row_mask: u32 = (1 << (board.width as u32 + 1)) - 2;
@@ -53,7 +53,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
             }
             dist_food *= (dist_food != i32::MAX) as i32;
             // mobility_imm * k + mobility * n - dist_food * m;
-            let score: i32 = mobility_imm * 3 - (dist_food << 1);
+            let score: i32 = mobility_imm * 3 - (dist_food << 2);
             let mask: usize = 0usize.wrapping_sub((score > score_best) as usize);
             score_best = (score & mask as i32) | (score_best & !mask as i32);
             direction_best = (i & mask) | (direction_best & !mask);
