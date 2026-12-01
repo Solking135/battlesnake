@@ -57,7 +57,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
     let x: i32 = you.body[0].x + 1;
     let y: isize = you.body[0].y as isize + 1;
     let mut score_best: i32 = i32::MIN;
-    let mut direction_best: usize = 0;
+    let mut direction_best: usize = 3;
     let food: &Vec<Coord> = &board.food;
     for i in 0..4 {
         let x_next: u32 = (x + DX[i]) as u32;
@@ -74,7 +74,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
             }
             dist_food *= (dist_food != i32::MAX) as i32;
             // mobility_imm * k + mobility * n - dist_food * m;
-            let score: i32 = mobility_imm * 3 + (mobility >> 1) - (dist_food << 2);
+            let score: i32 = mobility_imm + mobility - (dist_food << 1);
             let mask: usize = 0usize.wrapping_sub((score > score_best) as usize);
             score_best = (score & mask as i32) | (score_best & !mask as i32);
             direction_best = (i & mask) | (direction_best & !mask);
