@@ -73,7 +73,6 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
                 dist_food = dist_food.min(dist);
             }
             dist_food *= (dist_food != i32::MAX) as i32;
-            // mobility_imm * k + mobility * n - dist_food * m;
             let score: i32 = mobility_imm + mobility - (dist_food << 1);
             let mask: usize = 0usize.wrapping_sub((score > score_best) as usize);
             score_best = (score & mask as i32) | (score_best & !mask as i32);
