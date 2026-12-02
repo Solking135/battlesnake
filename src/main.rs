@@ -18,24 +18,24 @@ pub struct Coord {
 
 #[derive(Deserialize)]
 pub struct Game {
-    id: [u8],
+    id: String,
 }
 
 #[derive(Deserialize)]
 pub struct Board {
     width: i32,
     height: i32,
-    food: [Coord],
-    hazards: [Coord],
-    snakes: [Battlesnake],
+    food: Vec<Coord>,
+    hazards: Vec<Coord>,
+    snakes: Vec<Battlesnake>,
 }
 
 #[derive(Deserialize)]
 pub struct Battlesnake {
-    id: [u8],
+    id: String,
     length: usize,
     health: i32,
-    body: [Coord],
+    body: Vec<Coord>,
 }
 
 #[derive(Deserialize)]
