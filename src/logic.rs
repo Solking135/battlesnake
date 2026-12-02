@@ -41,9 +41,9 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
     for y in 1..=(board.height) as usize {
         reachable[y] = row_mask;
     }
-    let snakes: &Vec<Battlesnake> = &board.snakes;
+    let snakes: &[Battlesnake] = &board.snakes;
     for snake in snakes {
-        let body: &Vec<Coord> = &snake.body;
+        let body: &[Coord] = &snake.body;
         for segment in body {
             reachable[segment.y as usize + 1] &= !(1 << (segment.x as u32 + 1));
         }
@@ -58,7 +58,7 @@ pub fn get_move(turn: &u32, game: &Game, board: &Board, you: &Battlesnake) -> Va
     let y: isize = you.body[0].y as isize + 1;
     let mut score_best: i32 = i32::MIN;
     let mut direction_best: usize = 3;
-    let food: &Vec<Coord> = &board.food;
+    let food: &[Coord] = &board.food;
     for i in 0..4 {
         let x_next: u32 = (x + DX[i]) as u32;
         let y_next: usize = (y + DY[i]) as usize;
