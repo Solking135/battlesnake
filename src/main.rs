@@ -18,7 +18,7 @@ pub struct Coord {
 
 #[derive(Deserialize)]
 pub struct Game {
-    id: [u8; 256],
+    id: String,
 }
 
 #[derive(Deserialize)]
